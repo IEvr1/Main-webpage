@@ -12,6 +12,7 @@ import type { ConsultLang } from './constants/consult-languages';
 import { useLang } from './i18n/useLang';
 import { computeAiScore, type AiScoreAnswers } from './utils/ai-score';
 import type { Lang } from './i18n/types';
+import MarketingAnalytics from './components/MarketingAnalytics';
 
 const AI_SCORE_META = {
   titleKey: 'aiscore.metaTitle',
@@ -94,6 +95,7 @@ export default function AiScoreApp() {
         <Contact lang={lang} />
       </main>
       <Footer lang={lang} />
+      <MarketingAnalytics />
     </>
   );
 }

@@ -10,6 +10,7 @@ import {
   type AiScoreBand,
   type AiScoreResult,
 } from '../../utils/ai-score';
+import { readCampaignId } from '../../lib/marketing/attribution';
 
 type AiScoreResultsProps = {
   assessmentLang: ConsultLang;
@@ -144,6 +145,7 @@ export default function AiScoreResults({
           sourcePage: window.location.pathname,
           lang: assessmentLang === 'el' ? 'el' : 'en',
           inquiryType: 'ai-score-results',
+          marketingCid: readCampaignId(),
         }),
       });
 

@@ -63,7 +63,7 @@ npm run preview
 
 - **Internal links:** κάθε σελίδα προϊόντος εμφανίζει `RelatedApps` με συνδέσμους προς άλλες εφαρμογές
 - **Sitemap:** ανανεώνεται αυτόματα στο `npm run build` (`scripts/generate-sitemap.mjs`)
-- **GA4:** προαιρετικά — ορίστε `VITE_GA_MEASUREMENT_ID` στο Vercel (π.χ. `G-XXXXXXXXXX`)
+- **Analytics:** Vercel Web Analytics + marketing events — δείτε [`docs/privacy-analytics.md`](docs/privacy-analytics.md)
 - **CI:** `npm run seo:check` ελέγχει meta tags και sitemap (GitHub Actions)
 
 ## Σύνδεση με chat app

@@ -1,6 +1,5 @@
-import { initAnalytics, trackPageView } from './utils/analytics';
+import { captureAttribution } from './lib/marketing/attribution';
 
 export function initApp(): void {
-  initAnalytics();
-  trackPageView();
+  captureAttribution();
 }

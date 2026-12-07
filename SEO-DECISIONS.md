@@ -74,7 +74,7 @@ Rank as high as possible for **specific, realistic keywords** — not generic te
 
 | # | Step | Status | Action |
 |---|------|--------|--------|
-| 12 | Google Analytics 4 | ✅ Done (setup) | Add `VITE_GA_MEASUREMENT_ID` in Vercel; tracking loads on all pages |
+| 12 | Vercel Web Analytics | ✅ Done (setup) | Enable Analytics on the Vercel project; `@vercel/analytics` on all apps — see `docs/privacy-analytics.md` |
 | 13 | Weekly Search Console review | ⬜ Ongoing | Performance (queries), Indexing (errors), Core Web Vitals |
 
 ### Phase 5 — Authority & content (ranking lift)
@@ -140,7 +140,9 @@ ALWAYS
 | `scripts/generate-sitemap.mjs` | Regenerates `public/sitemap.xml` on build (products + articles) |
 | `scripts/seo-check.mjs` | Validates meta tags + sitemap in CI |
 | `src/components/RelatedApps.tsx` | Internal links between product pages |
-| `src/utils/analytics.ts` | Optional GA4 page-view tracking |
+| `src/components/MarketingAnalytics.tsx` | Vercel Web Analytics (page views) |
+| `src/lib/marketing/*` | First-touch `mkt_cid` attribution + server lead events |
+| `docs/privacy-analytics.md` | Privacy / analytics notes (no GA4) |
 | `src/constants/faq.ts` | FAQ item definitions per page |
 
 ---

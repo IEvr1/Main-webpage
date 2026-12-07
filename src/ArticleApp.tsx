@@ -5,6 +5,7 @@ import ArticleRelatedApps from './components/articles/ArticleRelatedApps';
 import { readArticlePageData, removeArticlePrerender } from './articles/article-data';
 import { articlesManifest } from './articles/manifest';
 import { t } from './i18n/i18n';
+import MarketingAnalytics from './components/MarketingAnalytics';
 
 export default function ArticleApp() {
   const article = useMemo(() => readArticlePageData(), []);
@@ -67,6 +68,7 @@ export default function ArticleApp() {
         </div>
       </main>
       <Footer lang={lang} />
+      <MarketingAnalytics />
     </>
   );
 }

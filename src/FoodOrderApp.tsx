@@ -11,6 +11,7 @@ import FoodOrderFeatures from './components/foodorder/FoodOrderFeatures';
 import FoodOrderScreenshots from './components/foodorder/FoodOrderScreenshots';
 import { FOODORDER_FAQ } from './constants/faq';
 import { useLang } from './i18n/useLang';
+import MarketingAnalytics from './components/MarketingAnalytics';
 
 const FOOD_ORDER_META = {
   titleKey: 'foodorder.metaTitle',
@@ -40,6 +41,7 @@ export default function FoodOrderApp() {
         <Contact lang={lang} />
       </main>
       <Footer lang={lang} />
+      <MarketingAnalytics />
     </>
   );
 }
