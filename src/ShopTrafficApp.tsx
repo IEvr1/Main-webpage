@@ -11,6 +11,7 @@ import ShopTrafficFeatures from './components/shoptraffic/ShopTrafficFeatures';
 import ShopTrafficScreenshots from './components/shoptraffic/ShopTrafficScreenshots';
 import { SHOPTRAFFIC_FAQ } from './constants/faq';
 import { useLang } from './i18n/useLang';
+import MarketingAnalytics from './components/MarketingAnalytics';
 
 const SHOP_TRAFFIC_META = {
   titleKey: 'waitless.metaTitle',
@@ -40,6 +41,7 @@ export default function ShopTrafficApp() {
         <Contact lang={lang} />
       </main>
       <Footer lang={lang} />
+      <MarketingAnalytics />
     </>
   );
 }

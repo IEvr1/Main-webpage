@@ -11,6 +11,7 @@ import DocsAppRequirements from './components/docsapp/DocsAppRequirements';
 import DocsAppScreenshots from './components/docsapp/DocsAppScreenshots';
 import { DOCSAPP_FAQ } from './constants/faq';
 import { useLang } from './i18n/useLang';
+import MarketingAnalytics from './components/MarketingAnalytics';
 
 const DOCSAPP_META = {
   titleKey: 'docsapp.metaTitle',
@@ -40,6 +41,7 @@ export default function DocsAppProduct() {
         <Contact lang={lang} />
       </main>
       <Footer lang={lang} />
+      <MarketingAnalytics />
     </>
   );
 }

@@ -11,6 +11,7 @@ import SchoolMealsFeatures from './components/schoolmeals/SchoolMealsFeatures';
 import SchoolMealsScreenshots from './components/schoolmeals/SchoolMealsScreenshots';
 import { SCHOOLMEALS_FAQ } from './constants/faq';
 import { useLang } from './i18n/useLang';
+import MarketingAnalytics from './components/MarketingAnalytics';
 
 const SCHOOL_MEALS_META = {
   titleKey: 'schoolmeals.metaTitle',
@@ -40,6 +41,7 @@ export default function SchoolMealsApp() {
         <Contact lang={lang} />
       </main>
       <Footer lang={lang} />
+      <MarketingAnalytics />
     </>
   );
 }

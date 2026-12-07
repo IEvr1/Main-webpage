@@ -11,6 +11,7 @@ import BookingFeatures from './components/onlinebooking/BookingFeatures';
 import BookingScreenshots from './components/onlinebooking/BookingScreenshots';
 import { BOOKING_FAQ } from './constants/faq';
 import { useLang } from './i18n/useLang';
+import MarketingAnalytics from './components/MarketingAnalytics';
 
 const BOOKING_META = {
   titleKey: 'booking.metaTitle',
@@ -40,6 +41,7 @@ export default function OnlineBookingApp() {
         <Contact lang={lang} />
       </main>
       <Footer lang={lang} />
+      <MarketingAnalytics />
     </>
   );
 }

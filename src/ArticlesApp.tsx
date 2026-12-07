@@ -4,6 +4,7 @@ import ArticleList from './components/articles/ArticleList';
 import { articlesManifest } from './articles/manifest';
 import { usePathLang } from './i18n/usePathLang';
 import { t } from './i18n/i18n';
+import MarketingAnalytics from './components/MarketingAnalytics';
 
 const ARTICLES_META = {
   titleKey: 'articles.metaTitle',
@@ -27,6 +28,7 @@ export default function ArticlesApp() {
         <ArticleList lang={lang} />
       </main>
       <Footer lang={lang} />
+      <MarketingAnalytics />
     </>
   );
 }

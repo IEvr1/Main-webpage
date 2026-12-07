@@ -5,6 +5,7 @@ import FaqSection from './components/FaqSection';
 import { SITE_FAQ, SITE_FAQ_PRODUCTS } from './constants/faq';
 import { useLang } from './i18n/useLang';
 import { t } from './i18n/i18n';
+import MarketingAnalytics from './components/MarketingAnalytics';
 
 const FAQ_META = {
   titleKey: 'sitefaq.metaTitle',
@@ -64,6 +65,7 @@ export default function FaqPageApp() {
         <Contact lang={lang} />
       </main>
       <Footer lang={lang} />
+      <MarketingAnalytics />
     </>
   );
 }

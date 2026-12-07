@@ -7,6 +7,7 @@ import {
   type ContactFormData,
   type ContactFormErrors,
 } from '../utils/validation';
+import { readCampaignId } from '../lib/marketing/attribution';
 
 const initialForm: ContactFormData = {
   name: '',
@@ -80,6 +81,7 @@ export default function ContactForm({ lang, defaultMessage }: ContactFormProps) 
         botcheck,
         sourcePage: window.location.pathname,
         lang,
+        marketingCid: readCampaignId(),
       };
 
       const response = await fetch('/api/contact', {

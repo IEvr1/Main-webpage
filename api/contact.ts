@@ -1,4 +1,9 @@
 import { hasVoiceStorageConfig, uploadVoiceRecording } from './lib/voice-storage.js';
+import { MARKETING_EVENTS } from '../src/lib/marketing/events.js';
+import {
+  leadSubmissionIdempotencyKey,
+  trackMarketingEventOnce,
+} from '../src/lib/marketing/server-track.js';
 
 const DEFAULT_CONTACT_EMAIL = 'contact@nexaipla.com';
 const LEGACY_CONTACT_EMAILS = new Set(['support@nexaipla.com', 'info@nexaipla.com']);
@@ -35,6 +40,7 @@ type ContactPayload = {
   audioMimeType?: string;
   audioDurationSec?: number;
   audioUrl?: string;
+  marketingCid?: string;
 };
 
 type ContactLead = {
@@ -56,6 +62,7 @@ type ContactLead = {
   audioMimeType?: string;
   audioDurationSec?: number;
   audioUrl?: string;
+  marketingCid?: string | null;
 };
 
 function splitName(fullName: string): { firstName: string; lastName: string } {
@@ -317,6 +324,7 @@ export default async function handler(
     audioBase64,
     audioMimeType,
     audioDurationSec,
+    marketingCid,
   } = (req.body ?? {}) as ContactPayload;
 
   if (typeof botcheck === 'string' && botcheck.trim()) {
@@ -381,6 +389,7 @@ export default async function handler(
       typeof audioDurationSec === 'number' && Number.isFinite(audioDurationSec)
         ? Math.max(0, Math.round(audioDurationSec))
         : undefined,
+    marketingCid: marketingCid?.trim() || null,
   };
 
   const results = await Promise.all([
@@ -402,6 +411,26 @@ export default async function handler(
   const autoReplySent = results.some((result) => result.kind === 'autoReply' && result.ok);
 
   if (emailSent) {
+    try {
+      const inquiry = lead.inquiryType ?? '';
+      const eventName =
+        inquiry === 'ai-consultation'
+          ? MARKETING_EVENTS.consultationRequested
+          : MARKETING_EVENTS.leadSubmitted;
+      const kind = inquiry === 'ai-consultation' ? ('consultation' as const) : ('lead' as const);
+      const idempotencyKey = leadSubmissionIdempotencyKey(
+        lead.email,
+        lead.sourcePage,
+        lead.inquiryType,
+      );
+      await trackMarketingEventOnce(idempotencyKey, eventName, {
+        cid: lead.marketingCid,
+        kind,
+      });
+    } catch (error) {
+      console.error('Marketing event track failed:', error);
+    }
+
     return res.status(200).json({ success: true, emailSent, autoReplySent });
   }
 

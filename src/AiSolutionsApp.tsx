@@ -9,6 +9,7 @@ import AiConsultSection from './components/ai/AiConsultSection';
 import ProductRelatedGuides from './components/ProductRelatedGuides';
 import { AI_SOLUTIONS_FAQ } from './constants/faq';
 import { useLang } from './i18n/useLang';
+import MarketingAnalytics from './components/MarketingAnalytics';
 
 const AI_META = {
   titleKey: 'ai.metaTitle',
@@ -36,6 +37,7 @@ export default function AiSolutionsApp() {
         />
       </main>
       <Footer lang={lang} />
+      <MarketingAnalytics />
     </div>
   );
 }

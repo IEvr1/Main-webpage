@@ -15,6 +15,7 @@ import {
   type AiConsultFormErrors,
   type AiGoal,
 } from '../../utils/ai-consult-validation';
+import { readCampaignId } from '../../lib/marketing/attribution';
 
 const GOALS: AiGoal[] = ['productivity', 'cost', 'sales'];
 
@@ -113,6 +114,7 @@ export default function AiConsultForm({ lang }: AiConsultFormProps) {
           timeline: form.timeline,
           inputMode: 'write',
           responseLanguage: consultLang,
+          marketingCid: readCampaignId(),
         }),
       });
 

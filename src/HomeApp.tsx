@@ -7,6 +7,7 @@ import Footer from './components/Footer';
 import FaqSection from './components/FaqSection';
 import { HOME_FAQ } from './constants/faq';
 import { useLang } from './i18n/useLang';
+import MarketingAnalytics from './components/MarketingAnalytics';
 
 const HOME_META = {
   titleKey: 'home.metaTitle',
@@ -32,6 +33,7 @@ export default function HomeApp() {
         <Contact lang={lang} />
       </main>
       <Footer lang={lang} />
+      <MarketingAnalytics />
     </>
   );
 }

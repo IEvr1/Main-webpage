@@ -1,7 +1,7 @@
 /// <reference types="vite/client" />
 
 interface ImportMetaEnv {
-  readonly VITE_GA_MEASUREMENT_ID?: string;
+  // Intentionally empty — site analytics use Vercel Web Analytics only (see docs/privacy-analytics.md).
 }
 
 interface ImportMeta {
